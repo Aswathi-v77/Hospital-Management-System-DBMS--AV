@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Receptionist Panel - Hospital Management System</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    /* Top Header */
+    .top-header {
+      background-color: #008b8b;
+      color: white;
+      text-align: center;
+      padding: 25px 0;
+      font-size: 24px;
+      letter-spacing: 1px;
+    }
+
+    .main-container {
+      display: flex;
+      flex: 1;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 200px;
+      background-color: #00ced1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar h2 {
+      color: white;
+      text-align: center;
+      padding: 30px 15px;
+      font-size: 22px;
+      margin: 0;
+    }
+
+    /* Content Area */
+    .content-area {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      background-color: #e0f7f7;
+      flex-wrap: wrap;
+      padding: 20px;
+    }
+
+    /* Action Buttons */
+    .content-area button {
+      width: 180px;
+      height: 160px;
+      background-color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .content-area button:hover {
+      background-color: #cccccc;
+    }
+
+    .content-area span {
+      font-size: 50px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-header">
+    Hospital Management System
+  </div>
+
+  <div class="main-container">
+    <div class="sidebar">
+      <h2>Receptionist Panel</h2>
+    </div>
+
+    <div class="content-area">
+      <button onclick="location.href='add_receptionist.html'">
+        <span>➕</span>
+        Add Receptionist
+      </button>
+
+      <button onclick="location.href='view_receptionist.html'">
+        <span>👁️</span>
+        View Receptionist
+      </button>
+
+      <button onclick="location.href='update_receptionist.html'">
+        <span>✏️</span>
+        Update Receptionist
+      </button>
+
+      <button onclick="location.href='delete_receptionist.html'">
+        <span>🗑️</span>
+        Delete Receptionist
+      </button>
+
+      <button onclick="location.href='search_receptionist.html'">
+        <span>🔍</span>
+        Search Receptionist
+      </button>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Appointments - Hospital Management System</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-header {
+      background-color: #008080; /* teal color */
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+      font-size: 24px;
+    }
+
+    .main-container {
+      display: flex;
+      flex: 1; /* fill remaining height */
+      height: calc(100vh - 60px); /* top header height approx 60px */
+    }
+
+    .sidebar {
+      width: 220px;
+      background-color: #00bcd4; /* full sidebar color */
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .content-area {
+      flex: 1;
+      padding: 20px;
+      overflow-x: auto;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      background-color: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #357ae8; /* blue header */
+      color: white;
+    }
+
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-header">Hospital Management System - Appointments</div>
+
+  <div class="main-container">
+    <div class="sidebar">Appointments</div>
+
+    <div class="content-area">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Patient ID</th>
+            <th>Doctor ID</th>
+            <th>Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>201</td>
+            <td>1</td>
+            <td>101</td>
+            <td>5/2/2026</td>
+            <td>Confirmed</td>
+          </tr>
+          <tr>
+            <td>202</td>
+            <td>2</td>
+            <td>102</td>
+            <td>6/2/2026</td>
+            <td>Completed</td>
+          </tr>
+          <tr>
+            <td>203</td>
+            <td>3</td>
+            <td>103</td>
+            <td>7/2/2026</td>
+            <td>Pending</td>
+          </tr>
+          <tr>
+            <td>204</td>
+            <td>4</td>
+            <td>104</td>
+            <td>8/2/2026</td>
+            <td>Confirmed</td>
+          </tr>
+          <tr>
+            <td>205</td>
+            <td>5</td>
+            <td>105</td>
+            <td>9/2/2026</td>
+            <td>Cancelled</td>
+          </tr>
+          <tr>
+            <td>206</td>
+            <td>5</td>
+            <td>105</td>
+            <td>6/2/2026</td>
+            <td>null</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</body>
+</html>

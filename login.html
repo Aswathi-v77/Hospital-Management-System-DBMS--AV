@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Hospital Management System</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    /* Top Teal Header */
+    .top-header {
+      background-color: #008b8b;
+      color: white;
+      text-align: center;
+      padding: 25px 0;
+      font-size: 24px;
+      letter-spacing: 1px;
+    }
+
+    .main-container {
+      display: flex;
+      flex: 1;
+    }
+
+    /* Sidebar Styling */
+    .sidebar {
+      width: 200px;
+      display: flex;
+      flex-direction: column;
+      background-color: #00ced1;
+    }
+
+    .login-label {
+      color: white;
+      padding: 30px 15px;
+      font-size: 22px;
+      text-align: center;
+    }
+
+    /* Login Form Area */
+    .login-form {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #e0f7f7;
+    }
+
+    .login-box {
+      background-color: white;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      width: 300px;
+      text-align: center;
+    }
+
+    .login-box h2 {
+      margin-bottom: 20px;
+      color: #008b8b;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    .login-box button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      background-color: #008b8b;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .login-box button:hover {
+      background-color: #006666;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-header">
+    Hospital Management System
+  </div>
+
+  <div class="main-container">
+    <div class="sidebar">
+      <div class="login-label">Login</div>
+    </div>
+
+    <div class="login-form">
+      <div class="login-box">
+        <h2>Login</h2>
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="login()">Login</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="login.js"></script>
+</body>
+</html>

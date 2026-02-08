@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hospital Help Assistant</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #eef4ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .chatbox {
+      width: 350px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      background: #2c7be5;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 18px;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .messages {
+      flex: 1;
+      padding: 10px;
+      overflow-y: auto;
+    }
+
+    .messages p {
+      margin: 5px 0;
+    }
+
+    .input-area {
+      display: flex;
+      border-top: 1px solid #ccc;
+    }
+
+    input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      background: #2c7be5;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="chatbox">
+  <div class="header">💬 Hospital Help Assistant</div>
+
+  <div class="messages" id="chat">
+    <p><b>Help:</b> Hello! How can I assist you?</p>
+  </div>
+
+  <div class="input-area">
+    <input id="userInput" placeholder="Type your question..." />
+    <button onclick="send()">Send</button>
+  </div>
+</div>
+
+<script>
+function send() {
+  const input = document.getElementById("userInput");
+  const chat = document.getElementById("chat");
+  const msg = input.value.toLowerCase();
+
+  if (!msg) return;
+
+  chat.innerHTML += `<p><b>You:</b> ${input.value}</p>`;
+
+  let reply = "Sorry, I didn't understand. Please ask about appointments, patients, doctors or login.";
+
+  if (msg.includes("appointment")) reply = "Appointments can be viewed or managed from the Appointments section.";
+  else if (msg.includes("patient")) reply = "Patient details can be added, updated or viewed from Patient panel.";
+  else if (msg.includes("doctor")) reply = "Doctor information is available in the Doctor dashboard.";
+  else if (msg.includes("login")) reply = "Please login using your role from the main page.";
+  else if (msg.includes("help")) reply = "I am here to guide you through the hospital system.";
+
+  chat.innerHTML += `<p><b>Help:</b> ${reply}</p>`;
+  input.value = "";
+  chat.scrollTop = chat.scrollHeight;
+}
+</script>
+
+</body>
+</html>

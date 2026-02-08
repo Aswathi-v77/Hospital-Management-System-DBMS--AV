@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Management System</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    /* Top Header */
+    .top-header {
+      background-color: #008b8b;
+      color: white;
+      text-align: center;
+      padding: 25px 0;
+      font-size: 24px;
+      letter-spacing: 1px;
+    }
+
+    .main-container {
+      display: flex;
+      flex: 1;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background-color: #00ced1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 30px;
+      color: white;
+      min-height: 100vh;
+      box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+    }
+
+    .sidebar h2 {
+      margin: 0;
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+
+    /* Content */
+    .content-area {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      padding: 20px;
+    }
+
+    .role-card {
+      background-color: #cccccc;
+      border: none;
+      width: 160px;
+      height: 160px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: background 0.3s;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .role-card:hover {
+      background-color: #bbbbbb;
+    }
+
+    .role-card span {
+      font-size: 50px;
+      margin-bottom: 10px;
+    }
+
+    .role-card p {
+      margin: 0;
+      color: #555;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    /* HELP BUTTON */
+    #helpBtn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #2c7be5;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 15px 22px;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    #helpBtn:hover {
+      background-color: #1b5edb;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="top-header">
+    Hospital Management System
+  </div>
+
+  <div class="main-container">
+    <div class="sidebar">
+      <h2>Login As</h2>
+    </div>
+
+    <div class="content-area">
+      <!-- Admin -->
+      <button class="role-card" onclick="goToLogin('admin')">
+        <span>👨‍💼</span>
+        <p>Admin</p>
+      </button>
+
+      <!-- Doctor -->
+      <button class="role-card" onclick="window.location.href='doctor_login.html'">
+        <span>👨‍⚕️</span>
+        <p>Doctor</p>
+      </button>
+
+      <!-- Receptionist -->
+      <button class="role-card" onclick="window.location.href='receptionist_login.html'">
+        <span>👩‍💻</span>
+        <p>Receptionist</p>
+      </button>
+    </div>
+  </div>
+
+  <!-- HELP BUTTON -->
+  <button id="helpBtn" onclick="openHelp()">💬 Help</button>
+
+  <script>
+    function goToLogin(role) {
+      localStorage.setItem("role", role);
+      window.location.href = "login.html";
+    }
+
+    function openHelp() {
+      window.open("help.html", "_blank");
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delete Doctor - Hospital Management System</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    /* Top Teal Header */
+    .top-header {
+      background-color: #008b8b;
+      color: white;
+      text-align: center;
+      padding: 25px 0;
+      font-size: 24px;
+      letter-spacing: 1px;
+    }
+
+    .main-container {
+      display: flex;
+      flex: 1;
+    }
+
+    /* Sidebar Styling */
+    .sidebar {
+      width: 200px;
+      background-color: #00ced1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar h2 {
+      color: white;
+      text-align: center;
+      padding: 30px 15px;
+      font-size: 22px;
+      margin: 0;
+    }
+
+    /* Content Area */
+    .content-area {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 20px;
+      background-color: #e0f7f7;
+      flex-wrap: wrap;
+      padding: 40px;
+    }
+
+    .form-box {
+      background-color: #ffffff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      width: 350px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .form-box input {
+      padding: 12px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    .form-box button {
+      padding: 12px;
+      background-color: #008b8b;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .form-box button:hover {
+      background-color: #006666;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-header">
+    Hospital Management System
+  </div>
+
+  <div class="main-container">
+    <div class="sidebar">
+      <h2>Delete Doctor</h2>
+    </div>
+
+    <div class="content-area">
+      <div class="form-box">
+        <input id="id" placeholder="Doctor ID">
+        <button onclick="delDoctor()">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function delDoctor() {
+      fetch(`http://localhost:3000/deleteDoctor/${id.value}`, {
+        method: "DELETE"
+      })
+      .then(res => res.text())
+      .then(alert)
+      .catch(err => alert(err));
+    }
+  </script>
+
+</body>
+</html>
